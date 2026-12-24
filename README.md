@@ -112,3 +112,19 @@ point your agent at it.
 ## License
 
 MIT. See `LICENSE`.
+
+## Alternatives and trade-offs
+
+This isn't the only way to automate iOS releases. A few established alternatives are worth considering, depending on your workflow.
+
+| Option | What it offers | Considerations |
+|---|---|---|
+| [Xcode / `xcodebuild`](https://developer.apple.com/documentation/xcode) | Apple's native tools for building, signing and uploading apps. | Available on any Mac with Xcode, but the full distribution workflow requires additional scripting. |
+| [Fastlane](https://fastlane.tools/) | Mature automation for building, signing and distributing iOS apps, including TestFlight. | Highly extensible, but introduces Ruby and a larger toolchain. |
+| [Xcode Cloud](https://developer.apple.com/xcode-cloud/) | Apple's hosted CI/CD service, integrated with Xcode and App Store Connect. | Avoids maintaining your own build infrastructure, but uses Apple's CI environment and workflow model. |
+| CI/CD platforms | Services such as [GitHub Actions](https://github.com/features/actions), [Bitrise](https://bitrise.io/) and [Codemagic](https://codemagic.io/) automate builds and distribution. | Useful for team workflows and remote builds, but require CI configuration and credential management. |
+| `testflight.py` | A single-file Python tool for archiving, uploading and distributing builds. | Intentionally narrow: runs locally on a Mac with Xcode and requires no additional dependencies. |
+
+The right choice depends on the project. For complex pipelines, multiple platforms or team-wide build infrastructure, an established CI/CD solution may be a better fit.
+
+`testflight.py` is aimed at a simpler use case: when you already have a Mac and an Xcode project, and want one command to handle the entire TestFlight release process without introducing another framework or service.
