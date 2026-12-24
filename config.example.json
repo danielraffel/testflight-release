@@ -1,0 +1,10 @@
+{
+  "bundle_id": "com.example.MyApp",
+  "scheme": "MyApp",
+  "team_id": "ABCDE12345",
+  "build_number": "project",
+  "groups": ["External Testers"],
+  "submit_for_beta_review": true,
+  "uses_non_exempt_encryption": false,
+  "xcode_auth": "xcode-account"
+}
